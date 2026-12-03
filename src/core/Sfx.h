@@ -36,6 +36,6 @@ namespace mario {
 		GameOver,       //no lives left
 		Pause,          //pause toggled
 
-		count
+		Count
 	};
 }// namespace mario

@@ -1,0 +1,1 @@
+VENDORED vk-bootstrap v1.4.350 (MIT)

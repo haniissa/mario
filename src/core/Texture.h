@@ -17,10 +17,15 @@ namespace mario{
 			Texture() = default;
 			~Texture();
 
+			//copy constructor deleted
 			Texture(const Texture&) =delete;
 			Texture& operator=(const Texture&) = delete;
 
+//
+			// assignment operatorssign
 			Texture(Texture&& other) noexcept;
+			Texture& operator=(Texture&& other) noexcept;
+
 
 			///load an image from disk. Returns false and sets `error` on failure
 			bool load(SDL_Renderer* renderer, const std::string& path, std::string& error);
@@ -35,6 +40,7 @@ namespace mario{
 
 			bool valid() const{return handle_ != nullptr;}
 			SDL_Texture* handle() const{return handle_;}
+
 			int width() const {return width_;}
 			int height() const {return height_;}
 

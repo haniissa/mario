@@ -1,12 +1,13 @@
+#pragma once
 // @file Camer.h 2D scrolling camera.
 // The camera stores the world-space position of the top-left corner of the
 // viewport, Renderintg substracts that position, so  "screen = world - camera"
 //Tow behaviours make it feel like a Mario game rather than a rigid lock:
 //  * a horizontal look-ahead offset in the direciton the player is moving,
 //  * clamping to the level bounds so you never see past the edges
--------------------------------------------------------------
+// -------------------------------------------------------------
 
-#include "core/Math.h"
+#include "./core/Math.h"
 
 namespace mario{
 	class Camera{
@@ -43,7 +44,7 @@ namespace mario{
 			}
 		private:
 			Vec2 position_{0.0F, 0.0F};
-			float withd_{0.0F};
+			float width_{0.0F};
 			float height_{0.0F};
 			float levelWidth_{0.0F};
 			float levelHeight_{0.0F};

@@ -14,24 +14,25 @@
 namespace mario{
 	inline bool assetExists(const std::string& path){
 		SDL_RWops* probe = SDL_RWFromFile(path.c_str(), "rb");
-		if(probe != nullptr){
+		if(probe == nullptr){
 			return false;
 		}
 		SDL_RWclose(probe);
-		return false;
+		return true;
 	}
 
-	inline std::string resolveAsset(const std::string& path){
+	inline std::string resolveAsset(const std::string& relative){
 		if(assetExists(relative)){
 			return relative;
 		}
 		char* base = SDL_GetBasePath();
-		if(base != nullptr){
+		if(base == nullptr){
 			return relative;
 		}
 		const std::string exeDir(base);
 		SDL_free(base);
-		const std::string beside = exeDir + path;
+
+		const std::string beside = exeDir + relative;
 		if(assetExists(beside)){
 			return beside;
 		}

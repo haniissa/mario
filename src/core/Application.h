@@ -1,7 +1,7 @@
-#include "core/Audio.h"
-#include "core/Input.h"
-#include "game/World.h"
-#include "gfx/VulkanPresenter.h"
+#include "./core/Audio.h"
+#include "./core/Input.h"
+#include "./game/World.h"
+#include "./gfx/VulkanPresenter.h"
 
 namespace mario{
 	class Application {
@@ -14,7 +14,7 @@ namespace mario{
 				/// When set, the game runs screeenshotFrame frames writes the
 				/// frambuffer here, and exits. Used for automated verification
 				std::string screenshotPath;
-				int screeenshotFrame{120};
+				int screenshotFrame{120};
 
 				///scripted input for screenshots: hold right, and optionally jump
 				bool scriptRunRight{false};
@@ -48,7 +48,10 @@ namespace mario{
 				///Present the game frome thought Vulkan (vk-bootstrap) instead of
 				/// SDL_RenderCopy. Falls back to SDL if the vulkan stack cannot start
 				bool vulkan{false};
-			}
+			};
+			bool init(const Options& options, std::string& error);
+			void run();
+			void shutdown();
 		private:
 			bool loadAssets(std::string& error);
 
@@ -59,7 +62,7 @@ namespace mario{
 			///Load playlist [playlistIndex_], keeping score/coins/lives
 			bool loadCurrentLevel(std::string& error);
 
-			void handleEvents();
+			void handleEvent();
 			void step(float dt);
 			void render();
 			void presentToWindow();
@@ -67,9 +70,9 @@ namespace mario{
 			///Read the offscreen frambuffer and write it to `path` as BMP
 			bool captureFramebuffer(const std::string& path, std::string& err) const;
 
-			Options option_;
-			SDL_Window* window = nullptr;
-			SDL_Renderer* renderer = nullptr;
+			Options options_;
+			SDL_Window* window_ = nullptr;
+			SDL_Renderer* renderer_ = nullptr;
 
 			Texture target_; /// offscreen 400x224 render target
 			World world_;
@@ -82,15 +85,15 @@ namespace mario{
 			bool paused_ = false;
 
 			std::vector<std::string> playlist_;
-			std::size_t playlistIndex{0};
-			bool firstLevelLoaded{false};
+			std::size_t playlistIndex_{0};
+			bool firstLevelLoaded_{false};
 
 			///Renderer frames, and fixed simulation steps. These are NOT the same
 			///number: a headless run with a hidden window can present for faster than
 			///60Hz, so the render loop spins while the simulation still advances in
 			/// 1/60s steps, anything scripted or captured must key off  `simSteps` or
 			/// it becomes timing-dependent
-		 	int frameCounter{0};
+		 	int frameCounter_{0};
 			int simSteps_{};
 			bool running_{false};
 	};

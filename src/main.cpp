@@ -7,7 +7,7 @@
 
 #include "core/Application.h"
 
-namspace {
+namespace {
     void printUsage(){
         fmt::print(
             "Super Mario Bros. 3 - C++ / SDL2 /Imath\n"
@@ -44,10 +44,10 @@ namspace {
             "letterboxes iteself, so it never stretches.\n"
         );
     }
-};
+} // namespace
 
 int main(int argc, char**argv){
-    mario::Application::Options option;
+    mario::Application::Options options;
 
     for(int i{1}; i < argc; ++i){
         const std::string arg = argv[i];
@@ -59,20 +59,55 @@ int main(int argc, char**argv){
             }
             return argv[++i];
         };
+
         if(arg == "--level"){
-            options.levelPath = nextValue("--level); 
-        }else if (arg == "--scale"){
-            options.windowScale = std::atoi(nextValue("--scale"));
-            if(options.windowScale < 1)
-                options.windowScale = 1;
-        }else if (arg == "--shot"){
-            options.screenshotPath = nextValue("--shot");
-        }else if (arg == "--shot-frame"){
+        	options.levelPath = nextValue("--level");
+        }else if(arg == "--scale"){
+        	options.windowScale = std::atoi(nextValue("--shot-frame"));
+         	if(options.windowScale  < 1){
+          		options.windowScale = 1;
+          	}
+        }else if(arg == "--shot"){
+        	options.screenshotPath = nextValue("--shot");
+        }else if(arg == "--shot-frame"){
             options.screenshotFrame = std::atoi(nextValue("--shot-frame"));
-        }else if (arg == "--script-right"){
-            options.scriptRunRight = true;
-        }else if (arg == "--start"){
+        }else if(arg == "--script-right"){
+        	options.scriptRunRight = true;
+        }else if(arg == "--start"){
             options.startTileX = std::atoi(nextValue("--start"));
-        }else if()
+        }else if(arg == "--script-jump"){
+        	options.scriptJump = true;
+        }else if(arg == "--no-vsync"){
+            options.noVsync = true;
+        }else if(arg == "--fps-log"){
+        	options.fpsLog = true;
+        }else if(arg == "--mute"){
+            options.muted = true;
+        }else if(arg == "--no-music"){
+        	options.noMusic = true;
+        }else if(arg == "--fullscreen"){
+        	options.fullscreen = true;
+        }else if(arg == "--vulkan"){
+        	options.vulkan = true;
+        }else if (arg == "--window-size"){
+        	options.windowWidth = std::atoi(nextValue("--window-size"));
+         	options.windowHeight = std::atoi(nextValue("--window-size"));
+        }else if(arg == "--help" or arg == "-h"){
+        	printUsage();
+         	return 0;
+        }else{
+        	std::fprintf(stderr, "mario: unknown option '%s' (try --help)\n", arg.c_str());
+         	return 2;
+        }
     }
+
+    mario::Application app;
+    std::string error;
+    if(!app.init(options, error)){
+    	std::fprintf(stderr, "mario: startup failed: %s\n", error.c_str());
+     	return 1;
+    }
+    app.run();
+    app.shutdown();
+    return 0;
 }

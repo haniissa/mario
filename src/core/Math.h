@@ -45,13 +45,13 @@ namespace mario{
 		if(current > target) return std::max(current - maxDelta, target);
 		return target;
 	}
-	inline floot sing(float v){
+	inline float sign(float v){
 		return (v > 0.0F) - (v < 0.0F);
 	}
 	inline float lengthOf(const Vec2& v) {return v.length();}
 
 	///Angle of a vector, radians, measured from +x toward +y.
-	inline float angleOf(const Vec2& v) {return std:;atan2(v.y, v.x);}
+	inline float angleOf(const Vec2& v) {return std::atan2(v.y, v.x);}
 
 	///Rotate a vector by `radians` counter-clockwise.
 	inline Vec2 rotated(const Vec2& v, float radians){
@@ -76,13 +76,13 @@ namespace mario{
 		m[0][0] = scale.x ;
 		m[1][1] = scale.y;
 		m[3][0] = translation.x ;
-		m[3][1] = translation.x ;
+		m[3][1] = translation.y ;
 		return m;
 	}
 	///transform a point by a matrix, treating it as (x, y, 0, 1).
 	inline Vec2 ttransformPoint(const Mat4& m, const Vec2& p){
-		const float x -	p.x * m[0][0] + p.y * m[1][0] + m[3][0];
-		const float x -	p.x * m[0][1] + p.y * m[1][0] + m[3][0];
+		const float x =	p.x * m[0][0] + p.y * m[1][0] + m[3][0];
+		const float y =	p.x * m[0][1] + p.y * m[1][1] + m[3][1];
 		return Vec2(x, y);
 	}
 	//-------------------rectangles ---------------------

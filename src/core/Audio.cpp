@@ -6,7 +6,7 @@
 #include <SDL2/SDL_mixer.h>
 #include <algorithm>
 #include <cstdio>
-#include <
+#include <fmt/format.h>
 
 #include "core/AssetPath.h"
 
@@ -34,14 +34,14 @@ namespace mario{
 			{Sfx::EnemyHit, "enemy_hit.wav"},
 			{Sfx::ShellStop, "shell_stop.wav"},
 			//world: blocks, coins, goal
-			{Sfx::Coin, "shell_stop.wav"},
-			{Sfx::Bump, "shell_stop.wav"},
-			{Sfx::Break, "shell_stop.wav"},
-			{Sfx::PowerUpAppear, "shell_stop.wav"},
-			{Sfx::Flagpole, "shell_stop.wav"},
-			{Sfx::CourseClear, "shell_stop.wav"},
-			{Sfx::GameOver, "shell_stop.wav"},
-			{Sfx::Pause, "shell_stop.wav"},
+			{Sfx::Coin, "coin.wav"},
+			{Sfx::Bump, "bump.wav"},
+			{Sfx::Break, "break.wav"},
+			{Sfx::PowerUpAppear, "powerup_appear.wav"},
+			{Sfx::Flagpole, "flagpole.wav"},
+			{Sfx::CourseClear, "course_clear.wav"},
+			{Sfx::GameOver, "game_over.wav"},
+			{Sfx::Pause, "pause.wav"},
 		};
 		constexpr const char* kAssetDir = "assets/audio/";
 		constexpr int kMusicVolume = MIX_MAX_VOLUME * 45 / 100;
@@ -106,7 +106,7 @@ namespace mario{
 		if(!available_ or muted_){
 			return;
 		}
-		const std::size_t index = static_Cast<std::size_t>(sfx);
+		const std::size_t index = static_cast<std::size_t>(sfx);
 		Mix_Chunk* chunk = (index < static_cast<std::size_t>(Sfx::Count))
 							? chunks_[index]
 							: nullptr;
@@ -135,7 +135,7 @@ namespace mario{
 		}
 		//-1 Loops forever.
 		Mix_PlayMusic(music_, -1);
-		Mix_Volume(muted_ ? 0 : kMusicVolume);
+		Mix_VolumeMusic(muted_ ? 0 : kMusicVolume);
 	}
 	void Audio::stopMusic(){
 		if(music_ == nullptr)
@@ -145,12 +145,12 @@ namespace mario{
 		music_ = nullptr;
 	}
 
-	void Audio::setMuted(){
+	void Audio::setMuted(bool muted){
 		muted_ = muted;
 		applyVolume();
 	}
 
-	void Audio::setVolume(){
+	void Audio::setVolume(float volume){
 		volume_ = std::min(1.0F, std::max(0.0F, volume));
 		applyVolume();
 	}

@@ -1,9 +1,11 @@
 cmake_minimum_required(VERSION 3.20)
-project(smb3 LANGUAGES CXX)
+set(PROJECT_NAME "mar" CACHE STRING "project")
+project(${PROJECT_NAME} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "" FORCE)
@@ -13,10 +15,10 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 # ---------------------------------------------------
 # Dependencies
-# 
+#
 # Everything comes from MSYS2's mingw64 packages, discovered though
-# plg-config. We deliberately do NOT pull in <prefix>_LDFLAGS_OTHER because 
-# SDL2's .pc file puts -mwindows in there, and we want to keep the console 
+# plg-config. We deliberately do NOT pull in <prefix>_LDFLAGS_OTHER because
+# SDL2's .pc file puts -mwindows in there, and we want to keep the console
 # attached so printf()/stderr still show up while developing.
 # -----------------------------------------------------------
 
@@ -26,6 +28,7 @@ pkg_check_modules(SDL2_MIXER REQUIRED SDL2_mixer)
 pkg_check_modules(IMATH REQUIRED Imath)
 pkg_check_modules(FMT REQUIRED fmt)
 pkg_check_modules(VULKAN REQUIRED vulkan)
+
 
 message(STATUS "SDL2        ${SDL_VERSION}")
 message(STATUS "SDL2_mixer  ${SDL2_MIXER_VERSION}")
@@ -45,6 +48,14 @@ message(STATUS "Vulkan      ${VULKAN_VERSION}")
 add_library(vk_bootstrap STATIC external/vk-bootstrap/VkBootstrap.cpp)
 target_include_directories(vk_bootstrap PUBLIC external/vk-bootstrap ${VULKAN_INCLUDE_DIRS})
 
+# include(FetchContent)
+# FetchContent_Declare(
+#     vk-bootstrap
+#     GIT_REPOSITORY https://github.com/charles-lunarg/vk-bootstrap.git
+#     GIT_TAG       v1.3.296
+# )
+# FetchContent_MakeAvailable(vk-bootstrap)
+
 # ---------------------------------------------------------------------------
 # Shaders -> SPIR-V
 #
@@ -57,7 +68,7 @@ if(NOT GLSLANG_VALIDATOR)
 endif()
 
 set(SHADER_DIR ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/shaders)
-set(SHADER_OUTPUTS 
+set(SHADER_OUTPUTS
     ${SHADER_DIR}/frame.vert.spv
     ${SHADER_DIR}/frame.frag.spv)
 
@@ -74,7 +85,7 @@ foreach(shader frame.vert frame.frag)
 endforeach()
 
 #-------------------------------------------
-# Sources 
+# Sources
 #-------------------------------------------
 set(SOURCES
     src/main.cpp
@@ -98,8 +109,8 @@ set(SOURCES
     src/game/World.cpp
     src/game/Hud.cpp
 )
-add_executable(mario ${SOURCES} ${SHADER_OUTPUTS})
-target_include_directories(mario PRIVATE 
+add_executable(${PROJECT_NAME} ${SOURCES} ${SHADER_OUTPUTS})
+target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${SDL2_INCLUDE_DIRS}
     ${SDL2_MIXER_INCLUDE_DIRS}
@@ -107,7 +118,7 @@ target_include_directories(mario PRIVATE
     ${FMT_INCLUDE_DIRS}
     ${VULKAN_INCLUDE_DIRS}
 )
-target_link_directories(mario PRIVATE 
+target_link_directories(${PROJECT_NAME} PRIVATE
     ${SDL2_LIBRARY_DIRS}
     ${SDL2_MIXER_LIBRARY_DIRS}
     ${IMATH_LIBRARY_DIRS}
@@ -115,7 +126,7 @@ target_link_directories(mario PRIVATE
     ${VULKAN_LIBRARY_DIRS}
 )
 
-target_link_libraries(mario PRIVATE 
+target_link_libraries(${PROJECT_NAME} PRIVATE
     ${SDL2_LIBRARIES}
     ${SDL2_MIXER_LIBRARIES}
     ${IMATH_LIBRARIES}
@@ -126,15 +137,15 @@ target_link_libraries(mario PRIVATE
 
 # //-Dmain=SDL_main and firends, but not -mwindows (see the note above: SDL2_mixer's)
 # .pc file carries the same flag, so it is excluded here too
-target_compile_options(mario PRIVATE 
+target_compile_options(${PROJECT_NAME} PRIVATE
     ${SDL2_CFLAGS_OTHER} ${SDL2_MIXER_CFLAGS_OTHER} ${IMATH_CFLAGS_OTHER}
     ${FMT_CFLAGS_OTHER}
 )
 
 if(MSVC)
-    target_compile_options(mario PRIVATE /W4)
+    target_compile_options(${PROJECT_NAME} PRIVATE /W4)
 else()
-    target_compile_options(mario PRIVATE -Wll -Wextra -Wpedantic)
+    target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
 # -------------------------------------------------------------
@@ -142,9 +153,9 @@ endif()
 # from Explorer, not just from an MSYS2 shell.
 # -------------------------------------------------------------
 if(WIN32)
-    add_custom_command(TARGET mario POST_BUILD
+    add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND}
-                -DEXE=$<TARGET_FILE:mario>
+                -DEXE=$<TARGET_FILE:${PROJECT_NAME}>
                 -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/CopyRuntimeDeps.cmake
                 COMMENT "Regenerating sprite atls from ASCII art"
                 VERBATIM
