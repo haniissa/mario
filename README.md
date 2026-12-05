@@ -8,6 +8,8 @@ Small Super Mario Bros. 3-style platformer written in C++17. It renders a 400x22
 
 If the video doesn't render in your viewer, open [mario.mp4](mario.mp4) directly.
 
+![Mario Game Logo](mario-game.png)
+
 ## Features
 
 - Tile-based levels (`assets/levels/*.lvl`)
@@ -32,16 +34,6 @@ The executable is produced in `build/bin/`.
 
 ```bash
 ./build/bin/mar
-```
-
-Common options:
-
-```bash
-./build/bin/mar --level assets/levels/grass-1-1.lvl
-./build/bin/mar --scale 3
-./build/bin/mar --fullscreen
-./build/bin/mar --vulkan
-./build/bin/mar --mute
 ```
 
 ## Controls
