@@ -21,8 +21,9 @@ If the video doesn't render in your viewer, open [mario.mp4](mario.mp4) directly
 Requires CMake, a C++17 compiler, and development packages for SDL2, SDL2_image, SDL2_mixer, Imath, fmt, Vulkan, and `glslangValidator`.
 
 ```bash
-cmake -S . -B build
-cmake --build build
+# Or 
+cmake -G Ninja -B build -S ./  -D PROJECT_NAME="mario" -D CMAKE_PREFIX_PATH="C:/msys64/mingw64"
+cmake --build build -j 4  --verbose --config Release
 ```
 
 The executable is produced in `build/bin/`.
