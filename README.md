@@ -33,7 +33,8 @@ The executable is produced in `build/bin/`.
 ## Run
 
 ```bash
-./build/bin/mar
+./build/bin/mar 
+./build/bin/PROJECT_NAME
 ```
 
 ## Controls
