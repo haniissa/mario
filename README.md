@@ -34,6 +34,7 @@ The executable is produced in `build/bin/`.
 
 ```bash
 ./build/bin/mar 
+#Or
 ./build/bin/PROJECT_NAME
 ```
 
